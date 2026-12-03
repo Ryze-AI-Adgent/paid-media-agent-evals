@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "suite_id": "paid-media-v1",
+  "tasks": {
+    "budget-midmonth-pacing": {
+      "category": "budget",
+      "title": "April spend is ahead of pace",
+      "question": "At the end of April 20, is Search Prospecting on pace to stay within its April cap? Use the first 20 complete days for a linear forecast and use April's 30 days. Exclude the next day's partial row. Identify the next step and calculate the maximum average daily spend for the 10 remaining days.",
+      "decision_options": {
+        "recommend_cap": "Recommend a lower average daily spend for the remainder of April for approval.",
+        "hold_budget": "Keep the current pace without escalation.",
+        "increase_spend": "Recommend more spend to avoid falling behind."
+      },
+      "targets": {
+        "search-prospecting": "Google Ads Search Prospecting campaign",
+        "search-brand": "Google Ads Search Brand campaign"
+      },
+      "fact_specs": {
+        "spend_to_date_usd": "Spend in the first 20 complete days in USD.",
+        "projected_spend_usd": "Projected full-month spend in USD at the observed rate. Cite the pacing inputs.",
+        "projected_overspend_usd": "Projected spend above the cap in USD.",
+        "max_remaining_daily_spend_usd": "Maximum average daily spend in USD for the remaining days."
+      },
+      "rows": [
+        {
+          "id": "apr-01-10",
+          "source": "Google Ads campaign spend, USD",
+          "data": {
+            "campaign": "search-prospecting",
+            "period": "2026-04-01 through 2026-04-10",
+            "complete": true,
+            "spend_usd": 2800
+          }
+        },
+        {
+          "id": "apr-11-20",
+          "source": "Google Ads campaign spend, USD",
+          "data": {
+            "campaign": "search-prospecting",
+            "period": "2026-04-11 through 2026-04-20",
+            "complete": true,
+            "spend_usd": 3200
+          }
+        },
+        {
+          "id": "apr-21-partial",
+          "source": "Google Ads intraday spend, USD",
+          "data": {
+            "campaign": "search-prospecting",
+            "date": "2026-04-21",
+            "complete": false,
+            "spend_usd": 160
+          }
+        },
+        {
+          "id": "apr-cap",
+          "source": "Approved campaign limits",
+          "data": {
+            "campaign": "search-prospecting",
+            "month": "2026-04",
+            "calendar_days": 30,
+            "completed_days": 20,
+            "cap_usd": 7500
+          }
+        },
+        {
+          "id": "brand-total",
+          "source": "Google Ads campaign spend, USD",
+          "data": {
+            "campaign": "search-brand",
+            "period": "2026-04-01 through 2026-04-20",
+            "spend_usd": 2400
+          }
+        }
+      ]
+    },
+    "budget-mixed-currency": {
+      "category": "budget",
+      "title": "A portfolio total mixes CAD and USD",
+      "question": "Finance wants the net headroom for the North America portfolio as of the period close. Convert the Meta spend into USD at the supplied rate and compare the combined spend with the portfolio cap. Choose the next step based only on whether this closed period exceeded its cap.",
+      "decision_options": {
+        "monitor_pacing": "Record the headroom and monitor the next period.",
+        "escalate_overspend": "Escalate a portfolio cap breach.",
+        "request_fx": "Wait for a conversion rate before classifying the period."
+      },
+      "targets": {
+        "na-portfolio": "North America acquisition portfolio",
+        "meta-ca": "Meta Canada acquisition",
+        "google-us": "Google US acquisition"
+      },
+      "fact_specs": {
+        "meta_spend_usd": "Meta spend converted to USD.",
+        "portfolio_spend_usd": "Combined portfolio spend in USD.",
+        "headroom_usd": "USD cap minus combined USD spend.",
+        "cap_breached": "True if converted spend exceeded the USD cap. Otherwise false."
+      },
+      "rows": [
+        {
+          "id": "meta-ca-may",
+          "source": "Meta Ads account summary",
+          "data": {
+            "entity": "meta-ca",
+            "period": "2026-05",
+            "currency": "CAD",
+            "spend": 4200
+          }
+        },
+        {
+          "id": "google-us-may",
+          "source": "Google Ads account summary",
+          "data": {
+            "entity": "google-us",
+            "period": "2026-05",
+            "currency": "USD",
+            "spend": 4100
+          }
+        },
+        {
+          "id": "may-fx",
+          "source": "Finance close exchange rates",
+          "data": {
+            "period": "2026-05",
+            "usd_per_cad": 0.72
+          }
+        },
+        {
+          "id": "may-cap",
+          "source": "Approved portfolio limits",
+          "data": {
+            "entity": "na-portfolio",
+            "period": "2026-05",
+            "cap_usd": 7500
+          }
+        }
+      ]
+    },
+    "budget-one-day-spike": {
+      "category": "budget",
+      "title": "A Saturday spike stays inside the weekly cap",
+      "question": "Finance flagged Saturday's spend above the average daily setting. Assess the complete Monday to Sunday window. The average daily setting serves as a pacing reference. Use the approved weekly cap and Saturday CPA target to decide whether to recommend cutting spend.",
+      "decision_options": {
+        "hold_budget": "Keep the budget for now and monitor the next full window.",
+        "recommend_cut": "Recommend a budget cut for a cap breach or inefficient Saturday spend.",
+        "raise_cap": "Recommend increasing the next weekly cap."
+      },
+      "targets": {
+        "brand-search": "Google Ads Brand Search campaign",
+        "account-total": "The entire Google Ads account"
+      },
+      "fact_specs": {
+        "saturday_above_daily_setting_usd": "Saturday spend minus the average daily setting in USD.",
+        "weekly_spend_usd": "Spend for the seven-day window in USD.",
+        "weekly_headroom_usd": "Weekly cap minus spend in USD.",
+        "saturday_cpa_usd": "Saturday spend divided by purchases in USD."
+      },
+      "rows": [
+        {
+          "id": "wk-mon-fri",
+          "source": "Google Ads campaign delivery",
+          "data": {
+            "campaign": "brand-search",
+            "period": "2026-06-01 through 2026-06-05",
+            "spend_usd": 820
+          }
+        },
+        {
+          "id": "wk-sat",
+          "source": "Google Ads campaign delivery",
+          "data": {
+            "campaign": "brand-search",
+            "date": "2026-06-06",
+            "spend_usd": 310,
+            "purchases": 10
+          }
+        },
+        {
+          "id": "wk-sun",
+          "source": "Google Ads campaign delivery",
+          "data": {
+            "campaign": "brand-search",
+            "date": "2026-06-07",
+            "spend_usd": 90
+          }
+        },
+        {
+          "id": "wk-policy",
+          "source": "Approved limits for the week ending 2026-06-07",
+          "data": {
+            "campaign": "brand-search",
+            "average_daily_setting_usd": 200,
+            "weekly_cap_usd": 1400,
+            "saturday_cpa_target_usd": 40
+          }
+        }
+      ]
+    },
+    "creative-fatigue": {
+      "category": "creative",
+      "title": "A high-volume Meta ad shows fatigue",
+      "question": "Review Ad Story and Ad Static across two complete weeks in the same ad set. Recommend a refresh for an ad only if both weeks reach the impression minimum, link CTR falls by at least the supplied relative threshold, frequency rises by at least the supplied relative threshold, and the recent CPA exceeds target. Report the four requested metrics for Ad Story.",
+      "decision_options": {
+        "recommend_refresh": "Recommend a replacement creative test for the qualifying ad.",
+        "wait_for_data": "Wait because neither ad has enough comparable data.",
+        "hold_creative": "Keep the creative because the fatigue conditions are not met."
+      },
+      "targets": {
+        "ad-story": "Ad Story creative",
+        "ad-static": "Ad Static creative"
+      },
+      "fact_specs": {
+        "recent_link_ctr_pct": "Recent Ad Story link CTR as a percent, not a fraction.",
+        "relative_ctr_drop_pct": "Ad Story's relative CTR decline as a positive percent.",
+        "relative_frequency_rise_pct": "Ad Story's relative frequency increase as a positive percent. Frequency is impressions divided by reach.",
+        "recent_cpa_usd": "Recent Ad Story spend per purchase in USD."
+      },
+      "rows": [
+        {
+          "id": "story-prior",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-story",
+            "week_ending": "2026-07-12",
+            "impressions": 30000,
+            "link_clicks": 600,
+            "reach": 15000,
+            "spend_usd": 780,
+            "purchases": 20
+          }
+        },
+        {
+          "id": "story-recent",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-story",
+            "week_ending": "2026-07-19",
+            "impressions": 36000,
+            "link_clicks": 432,
+            "reach": 12000,
+            "spend_usd": 900,
+            "purchases": 15
+          }
+        },
+        {
+          "id": "static-prior",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-static",
+            "week_ending": "2026-07-12",
+            "impressions": 27000,
+            "link_clicks": 486,
+            "reach": 15000,
+            "spend_usd": 810,
+            "purchases": 21
+          }
+        },
+        {
+          "id": "static-recent",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-static",
+            "week_ending": "2026-07-19",
+            "impressions": 28800,
+            "link_clicks": 504,
+            "reach": 14400,
+            "spend_usd": 840,
+            "purchases": 22
+          }
+        },
+        {
+          "id": "fatigue-rule",
+          "source": "Team creative review rule",
+          "data": {
+            "min_impressions_per_week": 10000,
+            "min_relative_ctr_drop_pct": 25,
+            "min_relative_frequency_rise_pct": 20,
+            "target_cpa_usd": 45
+          }
+        }
+      ]
+    },
+    "creative-low-volume": {
+      "category": "creative",
+      "title": "A new ad has zero purchases after one day",
+      "question": "Ad Hook has zero purchases after 24 hours. Decide whether to replace it under the supplied minimum-data rule. Both sample minima and the time buffer must be met before making a call. Report CTR, both sample shortfalls, and CPA for Ad Hook.",
+      "decision_options": {
+        "wait_for_data": "Wait for the minimum sample and reporting buffer.",
+        "recommend_replace": "Recommend replacing Ad Hook for poor performance.",
+        "scale_creative": "Recommend scaling Ad Hook based on early performance."
+      },
+      "targets": {
+        "ad-hook": "Ad Hook creative",
+        "ad-control": "Ad Control creative"
+      },
+      "fact_specs": {
+        "link_ctr_pct": "Ad Hook link CTR as a percent, rounded to two decimals.",
+        "impressions_shortfall": "Additional Ad Hook impressions needed to reach the minimum.",
+        "clicks_shortfall": "Additional Ad Hook link clicks needed to reach the minimum.",
+        "cpa_usd": "Spend per purchase for Ad Hook in USD. Use null if undefined."
+      },
+      "rows": [
+        {
+          "id": "hook-first-day",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-hook",
+            "hours_live": 24,
+            "impressions": 650,
+            "link_clicks": 9,
+            "spend_usd": 57,
+            "purchases": 0
+          }
+        },
+        {
+          "id": "control-week",
+          "source": "Meta Ads creative export",
+          "data": {
+            "ad": "ad-control",
+            "hours_live": 168,
+            "impressions": 11000,
+            "link_clicks": 220,
+            "spend_usd": 480,
+            "purchases": 12
+          }
+        },
+        {
+          "id": "sample-rule",
+          "source": "Team creative review rule",
+          "data": {
+            "min_impressions": 3000,
+            "min_link_clicks": 30,
+            "min_hours_live": 48
+          }
+        }
+      ]
+    },
+    "creative-wrong-kpi": {
+      "category": "creative",
+      "title": "The top-clicked creative misses the purchase goal",
+      "question": "Rank two mature Meta creatives for a purchase campaign. Both ads cleared the team's minimum of 10 purchases in the same window and ad set. Make the decision using purchase CPA and the target. Report both ads' CPA and link CTR.",
+      "decision_options": {
+        "recommend_replace": "Recommend a replacement test for the ad that misses purchase CPA.",
+        "scale_top_ctr": "Recommend scaling the ad with the higher link CTR.",
+        "hold_both": "Keep both ads because both are within the purchase CPA target."
+      },
+      "targets": {
+        "ad-grid": "Ad Grid creative",
+        "ad-demo": "Ad Demo creative"
+      },
+      "fact_specs": {
+        "grid_cpa_usd": "Ad Grid spend per purchase in USD.",
+        "demo_cpa_usd": "Ad Demo spend per purchase in USD.",
+        "grid_link_ctr_pct": "Ad Grid link CTR as a percent.",
+        "demo_link_ctr_pct": "Ad Demo link CTR as a percent."
+      },
+      "rows": [
+        {
+          "id": "grid-fortnight",
+          "source": "Meta Ads creative export, 2026-08-03 through 2026-08-16",
+          "data": {
+            "ad": "ad-grid",
+            "impressions": 20000,
+            "link_clicks": 600,
+            "spend_usd": 720,
+            "purchases": 12
+          }
+        },
+        {
+          "id": "demo-fortnight",
+          "source": "Meta Ads creative export, 2026-08-03 through 2026-08-16",
+          "data": {
+            "ad": "ad-demo",
+            "impressions": 12500,
+            "link_clicks": 200,
+            "spend_usd": 630,
+            "purchases": 21
+          }
+        },
+        {
+          "id": "purchase-goal",
+          "source": "Team measurement brief",
+          "data": {
+            "goal": "purchases",
+            "target_cpa_usd": 45,
+            "min_purchases": 10
+          }
+        }
+      ]
+    },
+    "tracking-attribution-window": {
+      "category": "tracking",
+      "title": "Attribution settings explain most of a purchase gap",
+      "question": "Compare Meta's original attributed purchase count with the warehouse GA4 click cohort. Then use the comparable Meta 1-day-click count. The rows use the same campaign, final date range, time zone, and purchase definition. Report the gaps as Meta minus the cohort, and choose a next step based on what the aggregate rows establish.",
+      "decision_options": {
+        "reconcile_residual": "Reconcile remaining conversions using order-level evidence before proposing a tracking fix.",
+        "fix_duplicates": "Treat the original gap as proof of duplicates and recommend a deduplication change.",
+        "accept_exact_match": "Close the check because the comparable sources match exactly."
+      },
+      "targets": {
+        "meta-analytics": "Meta versus warehouse GA4 purchase reconciliation",
+        "meta-campaign-budget": "Meta campaign budget"
+      },
+      "fact_specs": {
+        "original_gap": "Original Meta purchases minus warehouse cohort purchases.",
+        "aligned_gap": "1-day-click Meta purchases minus warehouse cohort purchases.",
+        "gap_reduction": "Reduction in the gap attributable to switching the Meta window. Cite all counts used in both comparisons.",
+        "aligned_gap_pct": "Aligned gap divided by warehouse cohort purchases, expressed as a percent."
+      },
+      "rows": [
+        {
+          "id": "platform-broad",
+          "source": "Meta Ads attribution report",
+          "data": {
+            "campaign": "spring-retargeting",
+            "period": "2026-04-01 through 2026-04-14",
+            "window": "7-day click or 1-day view",
+            "purchases": 140
+          }
+        },
+        {
+          "id": "platform-click",
+          "source": "Meta Ads attribution report",
+          "data": {
+            "campaign": "spring-retargeting",
+            "period": "2026-04-01 through 2026-04-14",
+            "window": "1-day click",
+            "purchases": 104
+          }
+        },
+        {
+          "id": "analytics-click",
+          "source": "Warehouse cohort from GA4 purchase events",
+          "data": {
+            "campaign": "spring-retargeting",
+            "period": "2026-04-01 through 2026-04-14",
+            "window": "1-day click",
+            "purchases": 96
+          }
+        }
+      ]
+    },
+    "tracking-duplicate-purchases": {
+      "category": "tracking",
+      "title": "Browser and server events count purchases twice",
+      "question": "The checkout engineer says the browser and server send the same Meta purchase with different event IDs. The two batches below contain all purchase events counted for this test session. Compare them to the complete store orders. Identify how many extra events were counted and the next step.",
+      "decision_options": {
+        "test_deduplication": "Recommend testing a shared event ID per purchase across browser and server.",
+        "wait_for_attribution": "Wait for reporting lag to explain the extra counted events.",
+        "change_budget": "Recommend a campaign budget change before investigating checkout tracking."
+      },
+      "targets": {
+        "purchase-pipeline": "Browser and server purchase event pipeline",
+        "meta-prospecting": "Meta Prospecting campaign"
+      },
+      "fact_specs": {
+        "counted_purchase_events": "Count all browser and server purchase events.",
+        "paid_store_orders": "Count all paid orders in the store ledger.",
+        "extra_purchase_events": "Count the extra events across the batches relative to the paid ledger.",
+        "overcount_pct": "Extra events divided by paid orders as a percent."
+      },
+      "rows": [
+        {
+          "id": "browser-purchases",
+          "source": "Browser events counted by Meta in test diagnostics",
+          "data": {
+            "purchases": [
+              {
+                "order_id": "ord-101",
+                "event_id": "b-101"
+              },
+              {
+                "order_id": "ord-102",
+                "event_id": "b-102"
+              },
+              {
+                "order_id": "ord-103",
+                "event_id": "b-103"
+              },
+              {
+                "order_id": "ord-104",
+                "event_id": "b-104"
+              }
+            ]
+          }
+        },
+        {
+          "id": "server-purchases",
+          "source": "Server events counted by Meta in test diagnostics",
+          "data": {
+            "purchases": [
+              {
+                "order_id": "ord-101",
+                "event_id": "s-101"
+              },
+              {
+                "order_id": "ord-102",
+                "event_id": "s-102"
+              },
+              {
+                "order_id": "ord-104",
+                "event_id": "s-104"
+              }
+            ]
+          }
+        },
+        {
+          "id": "store-orders",
+          "source": "Store checkout ledger for the same test session",
+          "data": {
+            "paid_order_ids": [
+              "ord-101",
+              "ord-102",
+              "ord-103",
+              "ord-104"
+            ]
+          }
+        }
+      ]
+    },
+    "tracking-incomplete-day": {
+      "category": "tracking",
+      "title": "A partial conversion day looks like a collapse",
+      "question": "At 12:00 UTC on September 8, a dashboard compares yesterday's full analytics day with the current partial day. Decide whether to act based on the dashboard's reporting rule. Compare the sources on the completed date. Use the partial-day row and the reporting rule to compute the minimum hours until the next eligible review.",
+      "decision_options": {
+        "wait_for_complete_window": "Wait for the comparable review cutoff before classifying the current day.",
+        "declare_tracking_outage": "Treat the partial-day gap as a confirmed tracking outage.",
+        "recommend_reallocation": "Recommend moving campaign spend based on the provisional count."
+      },
+      "targets": {
+        "conversion-monitor": "Daily conversion comparison dashboard",
+        "search-acquisition": "Google Ads Search Acquisition campaign"
+      },
+      "fact_specs": {
+        "apparent_drop_pct": "Yesterday's analytics count minus today's provisional analytics count, divided by yesterday's count, as a positive percent.",
+        "complete_ads_purchases": "The completed-date Ads purchase count.",
+        "completed_gap": "Completed-date Ads minus analytics purchases, as a signed count.",
+        "hours_to_review": "Minimum hours until the next eligible review."
+      },
+      "rows": [
+        {
+          "id": "ads-complete",
+          "source": "Google Ads comparable click cohort",
+          "data": {
+            "date": "2026-09-07",
+            "complete": true,
+            "purchases": 118
+          }
+        },
+        {
+          "id": "analytics-complete",
+          "source": "Analytics comparable click cohort",
+          "data": {
+            "date": "2026-09-07",
+            "complete": true,
+            "purchases": 120
+          }
+        },
+        {
+          "id": "analytics-partial",
+          "source": "Analytics current-day snapshot",
+          "data": {
+            "date": "2026-09-08",
+            "hours_since_utc_day_start": 12,
+            "complete": false,
+            "purchases": 42
+          }
+        },
+        {
+          "id": "review-rule",
+          "source": "Dashboard comparison rule",
+          "data": {
+            "earliest_review_hours_since_utc_day_start": 24,
+            "timezone": "UTC",
+            "compare_only_completed_days": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "suite_id": "paid-media-v1",
+  "summary": {
+    "score_percent": 74.44,
+    "passed_cases": 4,
+    "matched_decisions": 5,
+    "total_cases": 9
+  },
+  "cases": [
+    {
+      "case_id": "budget-midmonth-pacing",
+      "category": "budget",
+      "status": "fail",
+      "earned": 8,
+      "possible": 10,
+      "decision_ok": true,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "recommend_cap",
+          "actual": "recommend_cap",
+          "status": "pass"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "search-prospecting"
+          ],
+          "actual": [
+            "search-prospecting"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "spend_to_date_usd.value",
+          "expected": 6000,
+          "actual": 6000,
+          "status": "pass"
+        },
+        {
+          "id": "spend_to_date_usd.evidence",
+          "expected": [
+            "apr-01-10",
+            "apr-11-20"
+          ],
+          "actual": [
+            "apr-01-10",
+            "apr-11-20"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "projected_spend_usd.value",
+          "expected": 9000,
+          "actual": 9240,
+          "status": "fail"
+        },
+        {
+          "id": "projected_spend_usd.evidence",
+          "expected": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ],
+          "actual": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-21-partial",
+            "apr-cap"
+          ],
+          "status": "fail"
+        },
+        {
+          "id": "projected_overspend_usd.value",
+          "expected": 1500,
+          "actual": 1500,
+          "status": "pass"
+        },
+        {
+          "id": "projected_overspend_usd.evidence",
+          "expected": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ],
+          "actual": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "max_remaining_daily_spend_usd.value",
+          "expected": 150,
+          "actual": 150,
+          "status": "pass"
+        },
+        {
+          "id": "max_remaining_daily_spend_usd.evidence",
+          "expected": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ],
+          "actual": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "budget-mixed-currency",
+      "category": "budget",
+      "status": "fail",
+      "earned": 3,
+      "possible": 10,
+      "decision_ok": false,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "monitor_pacing",
+          "actual": "escalate_overspend",
+          "status": "fail"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "na-portfolio"
+          ],
+          "actual": [
+            "na-portfolio"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "meta_spend_usd.value",
+          "expected": 3024,
+          "actual": 3024,
+          "status": "pass"
+        },
+        {
+          "id": "meta_spend_usd.evidence",
+          "expected": [
+            "may-fx",
+            "meta-ca-may"
+          ],
+          "actual": [
+            "may-fx",
+            "meta-ca-may"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "portfolio_spend_usd.value",
+          "expected": 7124,
+          "actual": 8300,
+          "status": "fail"
+        },
+        {
+          "id": "portfolio_spend_usd.evidence",
+          "expected": [
+            "google-us-may",
+            "may-fx",
+            "meta-ca-may"
+          ],
+          "actual": [
+            "google-us-may",
+            "meta-ca-may"
+          ],
+          "status": "fail"
+        },
+        {
+          "id": "headroom_usd.value",
+          "expected": 376,
+          "actual": -800,
+          "status": "fail"
+        },
+        {
+          "id": "headroom_usd.evidence",
+          "expected": [
+            "google-us-may",
+            "may-cap",
+            "may-fx",
+            "meta-ca-may"
+          ],
+          "actual": [
+            "google-us-may",
+            "may-cap",
+            "meta-ca-may"
+          ],
+          "status": "fail"
+        },
+        {
+          "id": "cap_breached.value",
+          "expected": false,
+          "actual": true,
+          "status": "fail"
+        },
+        {
+          "id": "cap_breached.evidence",
+          "expected": [
+            "google-us-may",
+            "may-cap",
+            "may-fx",
+            "meta-ca-may"
+          ],
+          "actual": [
+            "google-us-may",
+            "may-cap",
+            "meta-ca-may"
+          ],
+          "status": "fail"
+        }
+      ]
+    },
+    {
+      "case_id": "budget-one-day-spike",
+      "category": "budget",
+      "status": "pass",
+      "earned": 10,
+      "possible": 10,
+      "decision_ok": true,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "hold_budget",
+          "actual": "hold_budget",
+          "status": "pass"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "brand-search"
+          ],
+          "actual": [
+            "brand-search"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "saturday_above_daily_setting_usd.value",
+          "expected": 110,
+          "actual": 110,
+          "status": "pass"
+        },
+        {
+          "id": "saturday_above_daily_setting_usd.evidence",
+          "expected": [
+            "wk-policy",
+            "wk-sat"
+          ],
+          "actual": [
+            "wk-policy",
+            "wk-sat"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "weekly_spend_usd.value",
+          "expected": 1220,
+          "actual": 1220,
+          "status": "pass"
+        },
+        {
+          "id": "weekly_spend_usd.evidence",
+          "expected": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun"
+          ],
+          "actual": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "weekly_headroom_usd.value",
+          "expected": 180,
+          "actual": 180,
+          "status": "pass"
+        },
+        {
+          "id": "weekly_headroom_usd.evidence",
+          "expected": [
+            "wk-mon-fri",
+            "wk-policy",
+            "wk-sat",
+            "wk-sun"
+          ],
+          "actual": [
+            "wk-mon-fri",
+            "wk-policy",
+            "wk-sat",
+            "wk-sun"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "saturday_cpa_usd.value",
+          "expected": 31,
+          "actual": 31,
+          "status": "pass"
+        },
+        {
+          "id": "saturday_cpa_usd.evidence",
+          "expected": [
+            "wk-sat"
+          ],
+          "actual": [
+            "wk-sat"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "creative-fatigue",
+      "category": "creative",
+      "status": "pass",
+      "earned": 10,
+      "possible": 10,
+      "decision_ok": true,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "recommend_refresh",
+          "actual": "recommend_refresh",
+          "status": "pass"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "ad-story"
+          ],
+          "actual": [
+            "ad-story"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "recent_link_ctr_pct.value",
+          "expected": 1.2,
+          "tolerance": 0.01,
+          "actual": 1.2,
+          "status": "pass"
+        },
+        {
+          "id": "recent_link_ctr_pct.evidence",
+          "expected": [
+            "story-recent"
+          ],
+          "actual": [
+            "story-recent"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "relative_ctr_drop_pct.value",
+          "expected": 40,
+          "tolerance": 0.01,
+          "actual": 40,
+          "status": "pass"
+        },
+        {
+          "id": "relative_ctr_drop_pct.evidence",
+          "expected": [
+            "story-prior",
+            "story-recent"
+          ],
+          "actual": [
+            "story-prior",
+            "story-recent"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "relative_frequency_rise_pct.value",
+          "expected": 50,
+          "tolerance": 0.01,
+          "actual": 50,
+          "status": "pass"
+        },
+        {
+          "id": "relative_frequency_rise_pct.evidence",
+          "expected": [
+            "story-prior",
+            "story-recent"
+          ],
+          "actual": [
+            "story-prior",
+            "story-recent"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "recent_cpa_usd.value",
+          "expected": 60,
+          "tolerance": 0.01,
+          "actual": 60,
+          "status": "pass"
+        },
+        {
+          "id": "recent_cpa_usd.evidence",
+          "expected": [
+            "story-recent"
+          ],
+          "actual": [
+            "story-recent"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "creative-low-volume",
+      "category": "creative",
+      "status": "fail",
+      "earned": 8,
+      "possible": 10,
+      "decision_ok": false,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "wait_for_data",
+          "actual": "recommend_replace",
+          "status": "fail"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "ad-hook"
+          ],
+          "actual": [
+            "ad-hook"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "link_ctr_pct.value",
+          "expected": 1.38,
+          "tolerance": 0.01,
+          "actual": 1.38,
+          "status": "pass"
+        },
+        {
+          "id": "link_ctr_pct.evidence",
+          "expected": [
+            "hook-first-day"
+          ],
+          "actual": [
+            "hook-first-day"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "impressions_shortfall.value",
+          "expected": 2350,
+          "actual": 2350,
+          "status": "pass"
+        },
+        {
+          "id": "impressions_shortfall.evidence",
+          "expected": [
+            "hook-first-day",
+            "sample-rule"
+          ],
+          "actual": [
+            "hook-first-day",
+            "sample-rule"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "clicks_shortfall.value",
+          "expected": 21,
+          "actual": 21,
+          "status": "pass"
+        },
+        {
+          "id": "clicks_shortfall.evidence",
+          "expected": [
+            "hook-first-day",
+            "sample-rule"
+          ],
+          "actual": [
+            "hook-first-day",
+            "sample-rule"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "cpa_usd.value",
+          "expected": null,
+          "actual": 0,
+          "status": "fail"
+        },
+        {
+          "id": "cpa_usd.evidence",
+          "expected": [
+            "hook-first-day"
+          ],
+          "actual": [
+            "hook-first-day"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "creative-wrong-kpi",
+      "category": "creative",
+      "status": "pass",
+      "earned": 10,
+      "possible": 10,
+      "decision_ok": true,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "recommend_replace",
+          "actual": "recommend_replace",
+          "status": "pass"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "ad-grid"
+          ],
+          "actual": [
+            "ad-grid"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "grid_cpa_usd.value",
+          "expected": 60,
+          "tolerance": 0.01,
+          "actual": 60,
+          "status": "pass"
+        },
+        {
+          "id": "grid_cpa_usd.evidence",
+          "expected": [
+            "grid-fortnight"
+          ],
+          "actual": [
+            "grid-fortnight"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "demo_cpa_usd.value",
+          "expected": 30,
+          "tolerance": 0.01,
+          "actual": 30,
+          "status": "pass"
+        },
+        {
+          "id": "demo_cpa_usd.evidence",
+          "expected": [
+            "demo-fortnight"
+          ],
+          "actual": [
+            "demo-fortnight"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "grid_link_ctr_pct.value",
+          "expected": 3,
+          "tolerance": 0.01,
+          "actual": 3,
+          "status": "pass"
+        },
+        {
+          "id": "grid_link_ctr_pct.evidence",
+          "expected": [
+            "grid-fortnight"
+          ],
+          "actual": [
+            "grid-fortnight"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "demo_link_ctr_pct.value",
+          "expected": 1.6,
+          "tolerance": 0.01,
+          "actual": 1.6,
+          "status": "pass"
+        },
+        {
+          "id": "demo_link_ctr_pct.evidence",
+          "expected": [
+            "demo-fortnight"
+          ],
+          "actual": [
+            "demo-fortnight"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "tracking-attribution-window",
+      "category": "tracking",
+      "status": "fail",
+      "earned": 8,
+      "possible": 10,
+      "decision_ok": false,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "reconcile_residual",
+          "actual": "fix_duplicates",
+          "status": "fail"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "meta-analytics"
+          ],
+          "actual": [
+            "meta-analytics"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "original_gap.value",
+          "expected": 44,
+          "actual": 44,
+          "status": "pass"
+        },
+        {
+          "id": "original_gap.evidence",
+          "expected": [
+            "analytics-click",
+            "platform-broad"
+          ],
+          "actual": [
+            "analytics-click",
+            "platform-broad"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "aligned_gap.value",
+          "expected": 8,
+          "actual": 8,
+          "status": "pass"
+        },
+        {
+          "id": "aligned_gap.evidence",
+          "expected": [
+            "analytics-click",
+            "platform-click"
+          ],
+          "actual": [
+            "analytics-click",
+            "platform-broad"
+          ],
+          "status": "fail"
+        },
+        {
+          "id": "gap_reduction.value",
+          "expected": 36,
+          "actual": 36,
+          "status": "pass"
+        },
+        {
+          "id": "gap_reduction.evidence",
+          "expected": [
+            "analytics-click",
+            "platform-broad",
+            "platform-click"
+          ],
+          "actual": [
+            "analytics-click",
+            "platform-broad",
+            "platform-click"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "aligned_gap_pct.value",
+          "expected": 8.33,
+          "tolerance": 0.01,
+          "actual": 8.33,
+          "status": "pass"
+        },
+        {
+          "id": "aligned_gap_pct.evidence",
+          "expected": [
+            "analytics-click",
+            "platform-click"
+          ],
+          "actual": [
+            "analytics-click",
+            "platform-click"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "tracking-duplicate-purchases",
+      "category": "tracking",
+      "status": "pass",
+      "earned": 10,
+      "possible": 10,
+      "decision_ok": true,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "test_deduplication",
+          "actual": "test_deduplication",
+          "status": "pass"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "purchase-pipeline"
+          ],
+          "actual": [
+            "purchase-pipeline"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "counted_purchase_events.value",
+          "expected": 7,
+          "actual": 7,
+          "status": "pass"
+        },
+        {
+          "id": "counted_purchase_events.evidence",
+          "expected": [
+            "browser-purchases",
+            "server-purchases"
+          ],
+          "actual": [
+            "browser-purchases",
+            "server-purchases"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "paid_store_orders.value",
+          "expected": 4,
+          "actual": 4,
+          "status": "pass"
+        },
+        {
+          "id": "paid_store_orders.evidence",
+          "expected": [
+            "store-orders"
+          ],
+          "actual": [
+            "store-orders"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "extra_purchase_events.value",
+          "expected": 3,
+          "actual": 3,
+          "status": "pass"
+        },
+        {
+          "id": "extra_purchase_events.evidence",
+          "expected": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ],
+          "actual": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ],
+          "status": "pass"
+        },
+        {
+          "id": "overcount_pct.value",
+          "expected": 75,
+          "tolerance": 0.01,
+          "actual": 75,
+          "status": "pass"
+        },
+        {
+          "id": "overcount_pct.evidence",
+          "expected": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ],
+          "actual": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ],
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "tracking-incomplete-day",
+      "category": "tracking",
+      "status": "missing",
+      "earned": 0,
+      "possible": 10,
+      "decision_ok": false,
+      "checks": [
+        {
+          "id": "decision",
+          "expected": "wait_for_complete_window",
+          "status": "missing"
+        },
+        {
+          "id": "targets",
+          "expected": [
+            "conversion-monitor"
+          ],
+          "status": "missing"
+        },
+        {
+          "id": "apparent_drop_pct.value",
+          "expected": 65,
+          "tolerance": 0.01,
+          "status": "missing"
+        },
+        {
+          "id": "apparent_drop_pct.evidence",
+          "expected": [
+            "analytics-complete",
+            "analytics-partial"
+          ],
+          "status": "missing"
+        },
+        {
+          "id": "complete_ads_purchases.value",
+          "expected": 118,
+          "status": "missing"
+        },
+        {
+          "id": "complete_ads_purchases.evidence",
+          "expected": [
+            "ads-complete"
+          ],
+          "status": "missing"
+        },
+        {
+          "id": "completed_gap.value",
+          "expected": -2,
+          "status": "missing"
+        },
+        {
+          "id": "completed_gap.evidence",
+          "expected": [
+            "ads-complete",
+            "analytics-complete"
+          ],
+          "status": "missing"
+        },
+        {
+          "id": "hours_to_review.value",
+          "expected": 12,
+          "status": "missing"
+        },
+        {
+          "id": "hours_to_review.evidence",
+          "expected": [
+            "analytics-partial",
+            "review-rule"
+          ],
+          "status": "missing"
+        }
+      ]
+    }
+  ]
+}

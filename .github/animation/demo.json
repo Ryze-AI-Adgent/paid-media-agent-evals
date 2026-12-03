@@ -1,0 +1,31 @@
+{
+  "title": "Grade saved paid-media answers",
+  "mode": "Local Python / nine fictional benchmark cases",
+  "command": "python -B -m paid_media_evals score examples/reference-answers.json",
+  "result": [
+    [
+      "green",
+      "paid-media-v1: 100.00/100 | 9/9 cases passed | 9/9 decisions and targets matched"
+    ],
+    [
+      "muted",
+      "Case                          Category  Checks  Status  Decision"
+    ],
+    [
+      "text",
+      "budget-midmonth-pacing        budget    10/10   pass    match"
+    ],
+    [
+      "text",
+      "creative-low-volume           creative  10/10   pass    match"
+    ],
+    [
+      "text",
+      "tracking-incomplete-day       tracking  10/10   pass    match"
+    ]
+  ],
+  "exit_code": 0,
+  "footer": "Excerpt. The real grader reports all nine saved cases.",
+  "alt": "The Python grader scores the reference answers 100 out of 100 with nine cases passed.",
+  "capture_source_commit": "12e400bb8053f8c310b56a6df8cfa64b471c30db"
+}

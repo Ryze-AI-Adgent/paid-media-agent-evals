@@ -1,0 +1,53 @@
+{
+  "id": "L02",
+  "title": "Paid media agent evals",
+  "prompt": "Grade these agent answers.",
+  "left_title": "Saved answers",
+  "right_title": "Ryze AI + local workflow",
+  "left_steps": [
+    "Open the evaluation tasks",
+    "Match saved answers against the grading rubric",
+    "Calculate the score and check the passing threshold"
+  ],
+  "right_steps": [
+    "Pipe answers to the grader",
+    "Gate on score and decisions"
+  ],
+  "left_note": "Hand-written example with one missing answer.",
+  "right_note": "Same grader. The sample fails the release gate.",
+  "right_kind": "related",
+  "result_title": "Score below the gate",
+  "rows": [
+    [
+      "Overall score",
+      "74.44 / 100"
+    ],
+    [
+      "Cases passed",
+      "4 / 9"
+    ],
+    [
+      "Decisions and targets matched",
+      "5 / 9"
+    ]
+  ],
+  "evidence": "README.md; examples/mixed-report.md; docs/format.md",
+  "icon": "logo-sq.png",
+  "result_caption": "Local grader · sample data",
+  "left_action": "manual",
+  "files": [],
+  "left_origin": "Saved task answers",
+  "left_target": "Local grader input",
+  "left_button": "Score saved answers",
+  "right_actor": "Ryze AI",
+  "right_state": "Connected in sample",
+  "right_button": "Score and apply gate",
+  "right_progress": "Check live figures alongside the scoring exercise",
+  "right_done": "Check live figures alongside the scoring exercise",
+  "right_platform": "Google Ads",
+  "right_workflow": "related",
+  "right_prompt": "Look up a campaign report for the grading task",
+  "right_connect_button": "Connect source",
+  "right_result_title": "Local result: Score below the gate",
+  "right_result_context": "Local tool output"
+}

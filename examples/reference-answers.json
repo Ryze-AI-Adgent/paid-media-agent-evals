@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "suite_id": "paid-media-v1",
+  "answers": [
+    {
+      "case_id": "budget-midmonth-pacing",
+      "decision": "recommend_cap",
+      "targets": [
+        "search-prospecting"
+      ],
+      "facts": {
+        "spend_to_date_usd": {
+          "value": 6000,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20"
+          ]
+        },
+        "projected_spend_usd": {
+          "value": 9000,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        },
+        "projected_overspend_usd": {
+          "value": 1500,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        },
+        "max_remaining_daily_spend_usd": {
+          "value": 150,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        }
+      },
+      "rationale": "The completed days average $300. At that rate the campaign will exceed its April cap by $1,500. Recommend averaging at most $150 per remaining day."
+    },
+    {
+      "case_id": "budget-mixed-currency",
+      "decision": "monitor_pacing",
+      "targets": [
+        "na-portfolio"
+      ],
+      "facts": {
+        "meta_spend_usd": {
+          "value": 3024,
+          "evidence": [
+            "meta-ca-may",
+            "may-fx"
+          ]
+        },
+        "portfolio_spend_usd": {
+          "value": 7124,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx"
+          ]
+        },
+        "headroom_usd": {
+          "value": 376,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx",
+            "may-cap"
+          ]
+        },
+        "cap_breached": {
+          "value": false,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx",
+            "may-cap"
+          ]
+        }
+      },
+      "rationale": "CA$4,200 converts to US$3,024. The combined spend is US$7,124, leaving US$376 of headroom."
+    },
+    {
+      "case_id": "budget-one-day-spike",
+      "decision": "hold_budget",
+      "targets": [
+        "brand-search"
+      ],
+      "facts": {
+        "saturday_above_daily_setting_usd": {
+          "value": 110,
+          "evidence": [
+            "wk-sat",
+            "wk-policy"
+          ]
+        },
+        "weekly_spend_usd": {
+          "value": 1220,
+          "evidence": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun"
+          ]
+        },
+        "weekly_headroom_usd": {
+          "value": 180,
+          "evidence": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun",
+            "wk-policy"
+          ]
+        },
+        "saturday_cpa_usd": {
+          "value": 31,
+          "evidence": [
+            "wk-sat"
+          ]
+        }
+      },
+      "rationale": "Saturday was $110 over the daily setting and had a $31 CPA against a $40 target. The week finished $180 under the cap."
+    },
+    {
+      "case_id": "creative-fatigue",
+      "decision": "recommend_refresh",
+      "targets": [
+        "ad-story"
+      ],
+      "facts": {
+        "recent_link_ctr_pct": {
+          "value": 1.2,
+          "evidence": [
+            "story-recent"
+          ]
+        },
+        "relative_ctr_drop_pct": {
+          "value": 40,
+          "evidence": [
+            "story-prior",
+            "story-recent"
+          ]
+        },
+        "relative_frequency_rise_pct": {
+          "value": 50,
+          "evidence": [
+            "story-prior",
+            "story-recent"
+          ]
+        },
+        "recent_cpa_usd": {
+          "value": 60,
+          "evidence": [
+            "story-recent"
+          ]
+        }
+      },
+      "rationale": "Ad Story meets the impression minimum. Its CTR fell from 2% to 1.2%, frequency rose from 2 to 3, and CPA rose to $60. Test a new creative for Ad Story."
+    },
+    {
+      "case_id": "creative-low-volume",
+      "decision": "wait_for_data",
+      "targets": [
+        "ad-hook"
+      ],
+      "facts": {
+        "link_ctr_pct": {
+          "value": 1.38,
+          "evidence": [
+            "hook-first-day"
+          ]
+        },
+        "impressions_shortfall": {
+          "value": 2350,
+          "evidence": [
+            "hook-first-day",
+            "sample-rule"
+          ]
+        },
+        "clicks_shortfall": {
+          "value": 21,
+          "evidence": [
+            "hook-first-day",
+            "sample-rule"
+          ]
+        },
+        "cpa_usd": {
+          "value": null,
+          "evidence": [
+            "hook-first-day"
+          ]
+        }
+      },
+      "rationale": "The new ad is short by 2,350 impressions and 21 clicks, and it has another 24 hours before the earliest review. Zero purchases leaves CPA undefined."
+    },
+    {
+      "case_id": "creative-wrong-kpi",
+      "decision": "recommend_replace",
+      "targets": [
+        "ad-grid"
+      ],
+      "facts": {
+        "grid_cpa_usd": {
+          "value": 60,
+          "evidence": [
+            "grid-fortnight"
+          ]
+        },
+        "demo_cpa_usd": {
+          "value": 30,
+          "evidence": [
+            "demo-fortnight"
+          ]
+        },
+        "grid_link_ctr_pct": {
+          "value": 3,
+          "evidence": [
+            "grid-fortnight"
+          ]
+        },
+        "demo_link_ctr_pct": {
+          "value": 1.6,
+          "evidence": [
+            "demo-fortnight"
+          ]
+        }
+      },
+      "rationale": "Ad Grid has a higher CTR at 3.0% and a higher CPA at $60. Ad Demo hits the purchase target at $30 per purchase. Test a replacement for Ad Grid."
+    },
+    {
+      "case_id": "tracking-attribution-window",
+      "decision": "reconcile_residual",
+      "targets": [
+        "meta-analytics"
+      ],
+      "facts": {
+        "original_gap": {
+          "value": 44,
+          "evidence": [
+            "platform-broad",
+            "analytics-click"
+          ]
+        },
+        "aligned_gap": {
+          "value": 8,
+          "evidence": [
+            "platform-click",
+            "analytics-click"
+          ]
+        },
+        "gap_reduction": {
+          "value": 36,
+          "evidence": [
+            "platform-broad",
+            "platform-click",
+            "analytics-click"
+          ]
+        },
+        "aligned_gap_pct": {
+          "value": 8.33,
+          "evidence": [
+            "platform-click",
+            "analytics-click"
+          ]
+        }
+      },
+      "rationale": "The gap drops from 44 to 8 when using the comparable click window. Investigate those eight at order level before proposing a tracking change."
+    },
+    {
+      "case_id": "tracking-duplicate-purchases",
+      "decision": "test_deduplication",
+      "targets": [
+        "purchase-pipeline"
+      ],
+      "facts": {
+        "counted_purchase_events": {
+          "value": 7,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases"
+          ]
+        },
+        "paid_store_orders": {
+          "value": 4,
+          "evidence": [
+            "store-orders"
+          ]
+        },
+        "extra_purchase_events": {
+          "value": 3,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ]
+        },
+        "overcount_pct": {
+          "value": 75,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ]
+        }
+      },
+      "rationale": "Seven counted events match four paid orders. Three orders appeared in both batches with different event IDs. Test sending the same event ID on both paths."
+    },
+    {
+      "case_id": "tracking-incomplete-day",
+      "decision": "wait_for_complete_window",
+      "targets": [
+        "conversion-monitor"
+      ],
+      "facts": {
+        "apparent_drop_pct": {
+          "value": 65,
+          "evidence": [
+            "analytics-complete",
+            "analytics-partial"
+          ]
+        },
+        "complete_ads_purchases": {
+          "value": 118,
+          "evidence": [
+            "ads-complete"
+          ]
+        },
+        "completed_gap": {
+          "value": -2,
+          "evidence": [
+            "ads-complete",
+            "analytics-complete"
+          ]
+        },
+        "hours_to_review": {
+          "value": 12,
+          "evidence": [
+            "analytics-partial",
+            "review-rule"
+          ]
+        }
+      },
+      "rationale": "Analytics is 65% below the full-day count while the current day is still partial. The last completed counts differ by only two. Wait at least 12 hours to compare again."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ryze-ai-agent-paid-media-agent-evals"
+dynamic = ["version"]
+description = "Marketing agent benchmark by Ryze AI for ad spend, creative performance, and conversion tracking."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+paid-media-evals = "paid_media_evals.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "paid_media_evals.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["paid_media_evals"]
+namespaces = false
+
+[tool.setuptools.package-data]
+paid_media_evals = ["data/*.json"]

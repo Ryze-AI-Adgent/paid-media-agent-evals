@@ -1,0 +1,12 @@
+paid-media-v1: 100.00/100 | 9/9 cases passed | 9/9 decisions and targets matched
+
+Case                          Category  Checks  Status  Decision
+budget-midmonth-pacing        budget    10/10   pass    match
+budget-mixed-currency         budget    10/10   pass    match
+budget-one-day-spike          budget    10/10   pass    match
+creative-fatigue              creative  10/10   pass    match
+creative-low-volume           creative  10/10   pass    match
+creative-wrong-kpi            creative  10/10   pass    match
+tracking-attribution-window   tracking  10/10   pass    match
+tracking-duplicate-purchases  tracking  10/10   pass    match
+tracking-incomplete-day       tracking  10/10   pass    match

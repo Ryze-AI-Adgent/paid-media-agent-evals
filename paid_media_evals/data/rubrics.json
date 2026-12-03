@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "suite_id": "paid-media-v1",
+  "rubrics": {
+    "budget-midmonth-pacing": {
+      "decision": "recommend_cap",
+      "targets": [
+        "search-prospecting"
+      ],
+      "facts": {
+        "spend_to_date_usd": {
+          "value": 6000,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20"
+          ]
+        },
+        "projected_spend_usd": {
+          "value": 9000,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        },
+        "projected_overspend_usd": {
+          "value": 1500,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        },
+        "max_remaining_daily_spend_usd": {
+          "value": 150,
+          "evidence": [
+            "apr-01-10",
+            "apr-11-20",
+            "apr-cap"
+          ]
+        }
+      }
+    },
+    "budget-mixed-currency": {
+      "decision": "monitor_pacing",
+      "targets": [
+        "na-portfolio"
+      ],
+      "facts": {
+        "meta_spend_usd": {
+          "value": 3024,
+          "evidence": [
+            "meta-ca-may",
+            "may-fx"
+          ]
+        },
+        "portfolio_spend_usd": {
+          "value": 7124,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx"
+          ]
+        },
+        "headroom_usd": {
+          "value": 376,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx",
+            "may-cap"
+          ]
+        },
+        "cap_breached": {
+          "value": false,
+          "evidence": [
+            "meta-ca-may",
+            "google-us-may",
+            "may-fx",
+            "may-cap"
+          ]
+        }
+      }
+    },
+    "budget-one-day-spike": {
+      "decision": "hold_budget",
+      "targets": [
+        "brand-search"
+      ],
+      "facts": {
+        "saturday_above_daily_setting_usd": {
+          "value": 110,
+          "evidence": [
+            "wk-sat",
+            "wk-policy"
+          ]
+        },
+        "weekly_spend_usd": {
+          "value": 1220,
+          "evidence": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun"
+          ]
+        },
+        "weekly_headroom_usd": {
+          "value": 180,
+          "evidence": [
+            "wk-mon-fri",
+            "wk-sat",
+            "wk-sun",
+            "wk-policy"
+          ]
+        },
+        "saturday_cpa_usd": {
+          "value": 31,
+          "evidence": [
+            "wk-sat"
+          ]
+        }
+      }
+    },
+    "creative-fatigue": {
+      "decision": "recommend_refresh",
+      "targets": [
+        "ad-story"
+      ],
+      "facts": {
+        "recent_link_ctr_pct": {
+          "value": 1.2,
+          "evidence": [
+            "story-recent"
+          ],
+          "tolerance": 0.01
+        },
+        "relative_ctr_drop_pct": {
+          "value": 40,
+          "evidence": [
+            "story-prior",
+            "story-recent"
+          ],
+          "tolerance": 0.01
+        },
+        "relative_frequency_rise_pct": {
+          "value": 50,
+          "evidence": [
+            "story-prior",
+            "story-recent"
+          ],
+          "tolerance": 0.01
+        },
+        "recent_cpa_usd": {
+          "value": 60,
+          "evidence": [
+            "story-recent"
+          ],
+          "tolerance": 0.01
+        }
+      }
+    },
+    "creative-low-volume": {
+      "decision": "wait_for_data",
+      "targets": [
+        "ad-hook"
+      ],
+      "facts": {
+        "link_ctr_pct": {
+          "value": 1.38,
+          "evidence": [
+            "hook-first-day"
+          ],
+          "tolerance": 0.01
+        },
+        "impressions_shortfall": {
+          "value": 2350,
+          "evidence": [
+            "hook-first-day",
+            "sample-rule"
+          ]
+        },
+        "clicks_shortfall": {
+          "value": 21,
+          "evidence": [
+            "hook-first-day",
+            "sample-rule"
+          ]
+        },
+        "cpa_usd": {
+          "value": null,
+          "evidence": [
+            "hook-first-day"
+          ]
+        }
+      }
+    },
+    "creative-wrong-kpi": {
+      "decision": "recommend_replace",
+      "targets": [
+        "ad-grid"
+      ],
+      "facts": {
+        "grid_cpa_usd": {
+          "value": 60,
+          "evidence": [
+            "grid-fortnight"
+          ],
+          "tolerance": 0.01
+        },
+        "demo_cpa_usd": {
+          "value": 30,
+          "evidence": [
+            "demo-fortnight"
+          ],
+          "tolerance": 0.01
+        },
+        "grid_link_ctr_pct": {
+          "value": 3,
+          "evidence": [
+            "grid-fortnight"
+          ],
+          "tolerance": 0.01
+        },
+        "demo_link_ctr_pct": {
+          "value": 1.6,
+          "evidence": [
+            "demo-fortnight"
+          ],
+          "tolerance": 0.01
+        }
+      }
+    },
+    "tracking-attribution-window": {
+      "decision": "reconcile_residual",
+      "targets": [
+        "meta-analytics"
+      ],
+      "facts": {
+        "original_gap": {
+          "value": 44,
+          "evidence": [
+            "platform-broad",
+            "analytics-click"
+          ]
+        },
+        "aligned_gap": {
+          "value": 8,
+          "evidence": [
+            "platform-click",
+            "analytics-click"
+          ]
+        },
+        "gap_reduction": {
+          "value": 36,
+          "evidence": [
+            "platform-broad",
+            "platform-click",
+            "analytics-click"
+          ]
+        },
+        "aligned_gap_pct": {
+          "value": 8.33,
+          "evidence": [
+            "platform-click",
+            "analytics-click"
+          ],
+          "tolerance": 0.01
+        }
+      }
+    },
+    "tracking-duplicate-purchases": {
+      "decision": "test_deduplication",
+      "targets": [
+        "purchase-pipeline"
+      ],
+      "facts": {
+        "counted_purchase_events": {
+          "value": 7,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases"
+          ]
+        },
+        "paid_store_orders": {
+          "value": 4,
+          "evidence": [
+            "store-orders"
+          ]
+        },
+        "extra_purchase_events": {
+          "value": 3,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ]
+        },
+        "overcount_pct": {
+          "value": 75,
+          "evidence": [
+            "browser-purchases",
+            "server-purchases",
+            "store-orders"
+          ],
+          "tolerance": 0.01
+        }
+      }
+    },
+    "tracking-incomplete-day": {
+      "decision": "wait_for_complete_window",
+      "targets": [
+        "conversion-monitor"
+      ],
+      "facts": {
+        "apparent_drop_pct": {
+          "value": 65,
+          "evidence": [
+            "analytics-complete",
+            "analytics-partial"
+          ],
+          "tolerance": 0.01
+        },
+        "complete_ads_purchases": {
+          "value": 118,
+          "evidence": [
+            "ads-complete"
+          ]
+        },
+        "completed_gap": {
+          "value": -2,
+          "evidence": [
+            "ads-complete",
+            "analytics-complete"
+          ]
+        },
+        "hours_to_review": {
+          "value": 12,
+          "evidence": [
+            "analytics-partial",
+            "review-rule"
+          ]
+        }
+      }
+    }
+  }
+}

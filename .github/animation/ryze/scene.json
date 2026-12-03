@@ -1,0 +1,49 @@
+{
+  "id": "L02",
+  "title": "Paid media agent evals",
+  "prompt": "Grade these agent answers.",
+  "left_title": "Saved answers",
+  "right_title": "Automated grading",
+  "left_steps": [
+    "Export nine evaluation tasks",
+    "Save agent answers as JSON",
+    "Run the scorer on the file"
+  ],
+  "right_steps": [
+    "Pipe answers to the grader",
+    "Gate on score and decisions"
+  ],
+  "left_note": "Hand-written example with one missing answer.",
+  "right_note": "Same grader. The sample fails the release gate.",
+  "right_kind": "verified",
+  "result_title": "Score below the gate",
+  "rows": [
+    [
+      "Overall score",
+      "74.44 / 100"
+    ],
+    [
+      "Cases passed",
+      "4 / 9"
+    ],
+    [
+      "Decisions and targets matched",
+      "5 / 9"
+    ]
+  ],
+  "evidence": "README.md; examples/mixed-report.md; docs/format.md",
+  "icon": "logo-sq.png",
+  "result_caption": "Local grader · sample data",
+  "left_action": "files",
+  "files": [
+    "mixed-answers.json"
+  ],
+  "left_origin": "Saved task answers",
+  "left_target": "Local grader input",
+  "left_button": "Score saved answers",
+  "right_actor": "Paid media grader",
+  "right_state": "Automation via stdin",
+  "right_button": "Score and apply gate",
+  "right_progress": "Scoring each task and decision",
+  "right_done": "Score 74.44 / 100, gate failed"
+}
